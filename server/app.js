@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
+const authRoutes = require('./routes/authRoutes');
 require('dotenv').config();
 
 const medicineRoutes = require('./routes/medicineRoutes');
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use('/api/medicines', medicineRoutes);
+app.use('/api/auth', authRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB se connect ho gaya! ✅'))
