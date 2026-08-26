@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+@theme {
+  --color-teal: #0F5C5C;
+  --color-mint: #E8F5F0;
+  --color-warmwhite: #FDFBF7;
+  --color-amber: #E8A33D;
+  --color-charcoal: #1F2937;
+  --color-coral: #F0704A;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-warmwhite);
+  color: var(--color-charcoal);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px white inset;
+  -webkit-text-fill-color: var(--color-charcoal);
+  transition: background-color 5000s ease-in-out 0s;
+}
