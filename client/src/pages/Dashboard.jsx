@@ -1,10 +1,15 @@
+import AdminLayout from '../components/AdminLayout';
+
 function Dashboard() {
   return (
-    <div className="min-h-screen bg-mint flex items-center justify-center">
-      <h1 className="font-display text-3xl text-teal">
-        Welcome to Dashboard!
+    <AdminLayout>
+      <h1 className="font-display text-3xl text-charcoal mb-2">
+        Welcome back!
       </h1>
-    </div>
+      <p className="font-body text-charcoal/60">
+        Aaj ka pharmacy overview
+      </p>
+    </AdminLayout>
   );
 }
 
