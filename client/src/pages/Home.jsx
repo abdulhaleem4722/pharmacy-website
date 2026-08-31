@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 function Home() {
   const [medicines, setMedicines] = useState([]);
@@ -70,9 +71,10 @@ function Home() {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {medicines.map((med) => (
-              <div
+              <Link
+                to={`/medicine/${med._id}`}
                 key={med._id}
-                className="bg-warmwhite border-2 border-dashed border-teal/20 rounded-xl p-5 hover:border-teal/40 transition"
+                className="bg-warmwhite border-2 border-dashed border-teal/20 rounded-xl p-5 hover:border-teal/40 transition block"
               >
                 <div className="flex justify-between items-start mb-3">
                   <h4 className="font-body text-sm font-semibold text-charcoal">{med.name}</h4>
@@ -87,12 +89,11 @@ function Home() {
                     Add
                   </button>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
       </section>
-
       {/* Footer */}
       <footer className="bg-teal text-white/70 px-6 py-8 text-center font-body text-sm">
         © 2026 MediCare Pharmacy. Apki sehat, humari zimmedari.
