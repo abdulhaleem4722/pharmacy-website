@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 function Home() {
   const [medicines, setMedicines] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const { addToCart, cartCount } = useCart();
   useEffect(() => {
     axios.get('http://localhost:5000/api/medicines')
       .then((res) => setMedicines(res.data))
@@ -31,7 +32,15 @@ function Home() {
           placeholder="Dawa dhoondein..."
           className="hidden md:block w-96 border border-charcoal/15 rounded-full px-5 py-2 font-body text-sm focus:outline-none focus:ring-2 focus:ring-teal/30"
         />
-        <div className="flex items-center gap-4 font-body text-sm">
+        <div className="flex items-center gap-6 font-body text-sm">
+          <Link to="/cart" className="relative text-charcoal/70 hover:text-teal transition">
+            🛒 Cart
+            {cartCount > 0 && (
+              <span className="absolute -top-2 -right-3 bg-coral text-white text-[10px] font-mono w-5 h-5 rounded-full flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
+          </Link>
           <a href="/login" className="text-charcoal/70 hover:text-teal transition">Login</a>
         </div>
       </nav>
@@ -85,7 +94,13 @@ function Home() {
                 <p className="font-body text-xs text-charcoal/50 mb-3 line-clamp-2">{med.description}</p>
                 <div className="flex justify-between items-center">
                   <span className="font-mono text-sm text-teal font-semibold">Rs. {med.price}</span>
-                  <button className="bg-amber text-white text-xs font-body font-medium px-3 py-1.5 rounded-lg hover:bg-amber/90 transition">
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      addToCart(med, 1);
+                    }}
+                    className="bg-amber text-white text-xs font-body font-medium px-3 py-1.5 rounded-lg hover:bg-amber/90 transition"
+                  >
                     Add
                   </button>
                 </div>
