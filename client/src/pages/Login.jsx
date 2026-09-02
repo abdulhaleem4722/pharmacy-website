@@ -8,20 +8,27 @@ function Login() {
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const response = await axios.post(
-        'http://localhost:5000/api/auth/login',
-        { email, password },
-        { withCredentials: true }
-      );
-      setMessage(response.data.message);
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const response = await axios.post(
+      'http://localhost:5000/api/auth/login',
+      { email, password },
+      { withCredentials: true }
+    );
+    setMessage(response.data.message);
+
+    const userRole = response.data.user.role;
+    if (userRole === 'admin') {
       navigate('/dashboard');
-    } catch (error) {
-      setMessage(error.response?.data?.error || 'Kuch ghalat ho gaya');
+    } else {
+      navigate('/');
     }
-  };
+
+  } catch (error) {
+    setMessage(error.response?.data?.error || 'Kuch ghalat ho gaya');
+  }
+};
 
   return (
     <div className="min-h-screen bg-mint flex items-center justify-center px-4">

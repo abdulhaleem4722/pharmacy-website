@@ -2,11 +2,14 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 
 function Home() {
   const [medicines, setMedicines] = useState([]);
   const [loading, setLoading] = useState(true);
   const { addToCart, cartCount } = useCart();
+  const { user, logout } = useAuth();
+
   useEffect(() => {
     axios.get('http://localhost:5000/api/medicines')
       .then((res) => setMedicines(res.data))
@@ -32,6 +35,7 @@ function Home() {
           placeholder="Dawa dhoondein..."
           className="hidden md:block w-96 border border-charcoal/15 rounded-full px-5 py-2 font-body text-sm focus:outline-none focus:ring-2 focus:ring-teal/30"
         />
+
         <div className="flex items-center gap-6 font-body text-sm">
           <Link to="/cart" className="relative text-charcoal/70 hover:text-teal transition">
             🛒 Cart
@@ -41,7 +45,21 @@ function Home() {
               </span>
             )}
           </Link>
-          <a href="/login" className="text-charcoal/70 hover:text-teal transition">Login</a>
+
+          {user ? (
+            <div className="flex items-center gap-4">
+              <Link to="/my-orders" className="text-charcoal/70 hover:text-teal transition">
+                Welcome, {user.name}
+              </Link>
+              <button onClick={logout} className="text-coral hover:underline">
+                Logout
+              </button>
+            </div>
+          ) : (
+            <Link to="/login" className="text-charcoal/70 hover:text-teal transition">
+              Login
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -109,6 +127,7 @@ function Home() {
           </div>
         )}
       </section>
+
       {/* Footer */}
       <footer className="bg-teal text-white/70 px-6 py-8 text-center font-body text-sm">
         © 2026 MediCare Pharmacy. Apki sehat, humari zimmedari.
